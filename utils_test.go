@@ -33,3 +33,14 @@ func TestGetBytes(t *testing.T) {
 		}
 	}
 }
+
+func TestGetBytesReusesByteSlice(t *testing.T) {
+	input := []byte{0x80, 0, 0xff}
+	encoded := GetBytes(input)
+	if !bytes.Equal(encoded, input) {
+		t.Fatalf("GetBytes(%x) = %x", input, encoded)
+	}
+	if &encoded[0] != &input[0] {
+		t.Fatal("GetBytes copied the input byte slice")
+	}
+}
